@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — 26 November 2026</title>
+<style>
+  :root {
+    --bg: #0A111E;
+    --panel: #131C2D;
+    --panel-2: #17223A;
+    --edge: #263553;
+    --ink: #EDF2FB;
+    --ink-2: #A7B8D2;
+    --ink-3: #6E8099;
+    --gold: #FFC24B;
+    --accent: #6FA8FF;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --black: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--bg); }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  #poster {
+    position: relative;
+    width: 1024px;
+    height: 1024px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .panel {
+    position: absolute;
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+  }
+  .cap {
+    font-size: 10px;
+    letter-spacing: 2.2px;
+    color: var(--ink-3);
+    font-weight: 700;
+  }
+  .rule { height: 1px; background: var(--edge); }
+
+  /* ---- header ---- */
+  #eyebrow { position: absolute; left: 28px; top: 22px; font-size: 11px; letter-spacing: 3px; color: var(--ink-3); font-weight: 700; }
+  #draft {
+    position: absolute; left: 470px; top: 16px; height: 22px; padding: 0 10px;
+    border: 1px solid #6B5320; border-radius: 11px; background: #2A2110; color: var(--gold);
+    font-size: 9.5px; font-weight: 700; letter-spacing: 2px; line-height: 20px; text-align: center;
+  }
+  #title { position: absolute; left: 28px; top: 44px; font-family: var(--black); font-size: 45px; line-height: 50px; letter-spacing: -0.5px; }
+  #strapline { position: absolute; left: 28px; top: 100px; font-size: 15px; letter-spacing: 1.5px; color: var(--accent); font-weight: 700; }
+  #subtitle {
+    position: absolute; left: 28px; top: 124px; width: 590px; height: 40px; overflow: hidden;
+    font-size: 13.5px; line-height: 19px; color: var(--ink-2);
+  }
+  #dateblock { position: absolute; right: 28px; top: 22px; width: 380px; text-align: right; }
+  #weekday { font-size: 12px; letter-spacing: 5px; color: var(--gold); font-weight: 700; }
+  #day { font-family: var(--black); font-size: 96px; line-height: 98px; margin-top: 2px; }
+  #monthyear { font-family: var(--black); font-size: 27px; line-height: 32px; letter-spacing: 1px; color: var(--ink); }
+  #dayrule { width: 120px; height: 4px; background: var(--gold); margin-left: auto; margin-top: 6px; }
+
+  /* ---- stat boxes ---- */
+  .stat { position: absolute; top: 178px; width: 236px; height: 58px; padding: 9px 14px; }
+  .stat .n { font-family: var(--black); font-size: 25px; line-height: 27px; }
+  .stat .k { font-size: 9.5px; letter-spacing: 2px; color: var(--ink-3); font-weight: 700; margin-top: 3px; }
+
+  /* ---- timeline ---- */
+  #timeline { position: absolute; left: 28px; top: 246px; width: 968px; height: 56px; padding: 8px 14px; }
+  #timeline .cap { position: absolute; left: 14px; top: 7px; }
+  #timeline svg { position: absolute; left: 14px; top: 18px; }
+
+  /* ---- region bar ---- */
+  #regionbar { position: absolute; left: 28px; top: 310px; width: 968px; height: 17px; display: flex; overflow: hidden; border-radius: 4px; }
+  #regionbar div { flex: 1 1 0; height: 17px; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; line-height: 17px; text-align: center; }
+
+  /* ---- headline cards ---- */
+  .lead { position: absolute; top: 336px; width: 314px; height: 188px; padding: 14px; }
+  .lead .row { display: flex; align-items: center; height: 30px; }
+  .lead .tag { margin-left: 9px; font-size: 10px; letter-spacing: 2px; font-weight: 700; }
+  .lead h2 { font-size: 19px; line-height: 22px; margin-top: 9px; height: 66px; overflow: hidden; }
+  .lead p { font-size: 11.5px; line-height: 15px; color: var(--ink-2); margin-top: 6px; height: 45px; overflow: hidden; }
+  .lead .when { position: absolute; right: 14px; bottom: 12px; font-size: 9.5px; letter-spacing: 1.6px; color: var(--ink-3); font-weight: 700; }
+
+  /* ---- small cards ---- */
+  .card { position: absolute; width: 236px; height: 70px; padding: 9px 12px; }
+  .card .row { display: flex; align-items: center; height: 16px; }
+  .card .tag { margin-left: 6px; font-size: 9px; letter-spacing: 1.6px; font-weight: 700; }
+  .card h3 { font-size: 13.5px; line-height: 16px; margin-top: 4px; height: 32px; overflow: hidden; }
+
+  /* ---- bottom band ---- */
+  #mappanel { position: absolute; left: 28px; top: 770px; width: 480px; height: 230px; padding: 9px 10px; }
+  #mappanel .cap { position: absolute; left: 10px; top: 7px; }
+  #mappanel svg { position: absolute; left: 10px; top: 24px; }
+
+  #alson { position: absolute; left: 520px; top: 770px; width: 476px; height: 150px; padding: 9px 12px; }
+  #alson .cap { position: absolute; left: 12px; top: 8px; }
+  #briefs { position: absolute; left: 12px; top: 26px; width: 452px; height: 116px; }
+  #briefs div { position: absolute; width: 150px; height: 19px; display: flex; align-items: center; }
+  #briefs i { width: 7px; height: 7px; border-radius: 4px; margin-right: 6px; flex: 0 0 auto; }
+  #briefs span { font-size: 10px; line-height: 13px; color: var(--ink-2); white-space: nowrap; overflow: hidden; }
+
+  #datecheck { position: absolute; left: 520px; top: 928px; width: 232px; height: 72px; padding: 8px 12px; }
+  #datecheck .cap { position: absolute; left: 12px; top: 7px; }
+  #datecheck ul { position: absolute; left: 12px; top: 21px; width: 208px; }
+  #datecheck li { font-size: 8.5px; line-height: 11.5px; color: var(--ink-2); list-style: none; padding-left: 11px; position: relative; }
+  #datecheck li::before { content: "✓"; position: absolute; left: 0; color: #63D471; font-weight: 700; }
+
+  #legend { position: absolute; left: 760px; top: 928px; width: 236px; height: 72px; padding: 8px 12px; }
+  #legend .cap { position: absolute; left: 12px; top: 7px; }
+  #legend ul { position: absolute; left: 12px; top: 21px; width: 212px; }
+  #legend li { position: absolute; display: flex; align-items: center; font-size: 8.5px; line-height: 12px; color: var(--ink-2); list-style: none; }
+  #legend i { width: 7px; height: 7px; border-radius: 2px; margin-right: 4px; flex: 0 0 auto; }
+</style>
+</head>
+<body>
+<div id="poster">
+  <div id="eyebrow">{{EYEBROW}}</div>
+  <div id="draft">{{DRAFT}}</div>
+  <div id="title">{{TITLE}}</div>
+  <div id="strapline">{{STRAPLINE}}</div>
+  <div id="subtitle" data-clip="1">{{SUBTITLE}}</div>
+
+  <div id="dateblock" data-box="1">
+    <div id="weekday">{{WEEKDAY}}</div>
+    <div id="day">{{DAY}}</div>
+    <div id="monthyear">{{MONTHYEAR}}</div>
+    <div id="dayrule"></div>
+  </div>
+
+  {{STATS}}
+
+  <div id="timeline" class="panel" data-box="1">{{TIMELINE}}<div class="cap">TIMELINE · WHEN EACH STORY BROKE (UTC)</div></div>
+
+  <div id="regionbar" data-box="1">{{REGIONBAR}}</div>
+
+  {{HEADLINES}}
+  {{CARDS}}
+
+  <div id="mappanel" class="panel" data-box="1">
+    <div class="cap">WHERE THE NEWS LANDED · {{DOTCOUNT}} PLACES</div>
+    {{MAPSVG}}
+  </div>
+
+  <div id="alson" class="panel" data-box="1">
+    <div class="cap">ALSO ON · THE REST OF THE DAY, IN SHORT</div>
+    <div id="briefs">{{BRIEFS}}</div>
+  </div>
+
+  <div id="datecheck" class="panel" data-box="1">
+    <div class="cap">{{DATECHECK_TITLE}}</div>
+    <ul>{{DATECHECK_ROWS}}</ul>
+  </div>
+
+  <div id="legend" class="panel" data-box="1">
+    <div class="cap">{{LEGEND_TITLE}}</div>
+    <ul>{{LEGEND_ITEMS}}</ul>
+  </div>
+</div>
+<script>
+(function () {
+  function run() {
+    const poster = document.getElementById('poster');
+    const problems = [];
+    const notes = [];
+    const pr = poster.getBoundingClientRect();
+    if (Math.abs(pr.width - 1024) > 0.5 || Math.abs(pr.height - 1024) > 0.5) {
+      problems.push('the poster is ' + pr.width + 'x' + pr.height + ', it must be 1024x1024');
+    }
+    if (document.documentElement.scrollWidth > 1024 || document.documentElement.scrollHeight > 1024) {
+      problems.push('the page scrolls: ' + document.documentElement.scrollWidth + 'x' + document.documentElement.scrollHeight);
+    }
+
+    const boxes = Array.from(document.querySelectorAll('[data-box]'));
+    boxes.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.left < -0.5 || r.top < -0.5 || r.right > 1024.5 || r.bottom > 1024.5) {
+        problems.push('box ' + (el.id || el.className) + ' leaves the canvas: ' +
+          [r.left, r.top, r.right, r.bottom].map((n) => Math.round(n)).join(','));
+      }
+    });
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i].getBoundingClientRect();
+        const b = boxes[j].getBoundingClientRect();
+        const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (overlapX > 1 && overlapY > 1) {
+          problems.push('boxes overlap: ' + (boxes[i].id || boxes[i].className) + ' and ' + (boxes[j].id || boxes[j].className) +
+            ' by ' + Math.round(overlapX) + 'x' + Math.round(overlapY));
+        }
+      }
+    }
+
+    Array.from(document.querySelectorAll('[data-clip]')).forEach((el) => {
+      if (el.scrollWidth > el.clientWidth + 1) {
+        problems.push('text is cut off horizontally in ' + (el.id || el.className) + ': ' + el.scrollWidth + ' > ' + el.clientWidth);
+      }
+      if (el.scrollHeight > el.clientHeight + 1) {
+        problems.push('text is cut off vertically in ' + (el.id || el.className) + ': ' + el.scrollHeight + ' > ' + el.clientHeight);
+      }
+    });
+
+    // Nothing may sit on top of another box (a card overlapping the map, say).
+    notes.push('boxes checked: ' + boxes.length);
+    notes.push('cards: ' + document.querySelectorAll('.card').length);
+    notes.push('leads: ' + document.querySelectorAll('.lead').length);
+    notes.push('briefs: ' + document.querySelectorAll('#briefs div').length);
+    notes.push('fonts: ' + (document.fonts ? document.fonts.status : 'unknown'));
+
+    const out = document.createElement('pre');
+    out.id = '__measure';
+    out.textContent = JSON.stringify({ problems: problems, notes: notes });
+    document.body.appendChild(out);
+  }
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', run);
+})();
+</script>
+</body>
+</html>
