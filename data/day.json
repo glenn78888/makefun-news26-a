@@ -41,9 +41,9 @@
   ],
   "statuses": {
     "OFFICIAL": { "color": "#12694A", "note": "an official body confirmed it" },
-    "CONFIRMED": { "color": "#1B3FA0", "note": "two or more independent outlets" },
+    "CONFIRMED": { "color": "#1B3FA0", "note": "two or more outlets" },
     "REPORTED": { "color": "#6B5A16", "note": "one outlet, not contradicted" },
-    "CLAIM": { "color": "#8A3B12", "note": "one side's statement, written as said" }
+    "CLAIM": { "color": "#8A3B12", "note": "one side's statement" }
   },
   "headlines": [
     {
@@ -384,19 +384,19 @@
     { "n": 45, "region": "gl", "place": "Zurich", "text": "FIFA says a cyberattack touched less than 0.1% of its data.", "source": "The Daily Star", "status": "REPORTED", "url": "https://www.thedailystar.net/sports/football/news/fifa-victim-cyberattack-says-less-01-data-affected-4333936", "event_date": "2026-11-26", "evidence": "The Daily Star, 26 November 2026: FIFA victim of cyberattack, says less than 0.1% of data affected.", "lon": 8.54, "lat": 47.37 }
   ],
   "datecheck": {
-    "title": "DATE CHECK — WHAT IS NOT IN THIS PICTURE",
+    "title": "DATE CHECK — WHAT IS LEFT OUT",
     "rows": [
       { "text": "Cairo tanker crash, 31 dead", "date": "25 NOV" },
       { "text": "Kim's tour of the nuclear plants", "date": "25 NOV" },
       { "text": "Brazil's 'unacceptable' tariff reply", "date": "25 NOV" },
       { "text": "Zambia's generic HIV drug landed", "date": "25 NOV" },
       { "text": "Waikato school-camp gastro outbreak", "date": "18–20 NOV" },
-      { "text": "Thailand purge, Taiwan votes, Pakistan talks", "date": "27 NOV" }
+      { "text": "Thailand purge, Taiwan votes", "date": "27 NOV" }
     ]
   },
   "legend": {
     "title": "LEGEND",
-    "note": "Illustrations: 15 scenes by MiniMax image-01; map, icons and labels drawn in code.",
-    "sources": "Sources: Reuters, AP, Al Jazeera, Euronews, CNBC, OHCHR, BOK, RNZ"
+    "note": "Scenes: 14 MiniMax image-01, 1 in code; map in code.",
+    "sources": "Sources: Reuters, AP, Al Jazeera, Euronews, OHCHR"
   }
 }

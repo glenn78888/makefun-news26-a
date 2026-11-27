@@ -30,7 +30,7 @@ const MAX_BYTES = 1048576;
 const MAX_COLOURS = 256;
 
 const MAP_WIDTH = 446;
-const MAP_HEIGHT = 240;
+const MAP_HEIGHT = 213;
 
 const NUMBER_COLOURS = ['#1B3FA0', '#C0392B', '#0E7C6B', '#B7791F', '#7B2D8E', '#16697A'];
 
@@ -130,12 +130,14 @@ function buildLead(data, story) {
 function buildSmall(data, story, shortCopy) {
   const region = data.regions.find((r) => r.id === story.region);
   const source = shortCopy[`src${story.n}`] || story.source;
+  const line = shortCopy[String(story.n)] || story.line;
   const beat = String(story.beat).split('·')[0].trim();
   const chip = `${story.place.toUpperCase()} · ${beat.toUpperCase()}`;
   return `<div class="small">
   <div class="pic">${picture(story, 316, 120)}<div class="num" style="background:${region.color}">${story.n}</div><div class="chip" style="background:${region.color}">${escapeHtml(chip)}</div></div>
   <div class="body">
     <h3 data-clip="1">${escapeHtml(story.title)}</h3>
+    <p data-clip="1">${escapeHtml(line)}</p>
     <div class="foot">${escapeHtml(source)} ${statusBadge(data, story.status)}</div>
   </div>
 </div>`;
@@ -143,7 +145,7 @@ function buildSmall(data, story, shortCopy) {
 
 function buildBriefs(data, shortCopy) {
   const columnWidth = 241;
-  const rowHeight = 9.6;
+  const rowHeight = 9.2;
   return data.briefs
     .map((story, index) => {
       const region = data.regions.find((r) => r.id === story.region);

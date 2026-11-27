@@ -22,7 +22,7 @@ anywhere in it.
 | Regions | Ten blocks, one per region, each in its own colour with that region's story count; the blocks are as wide as their labels need |
 | Timeline | A dark band with eight exact UTC moments, from the Bank of Korea's 00:30 decision to the 14:02 barrage on Kharkiv |
 | Three lead cards | A 150px flat illustration, a numbered tag, the beat, a headline with the day's key number, one line of explanation, a WHY IT MATTERS line, the source and a status badge |
-| Twelve small cards | Two rows of six: a 60px flat scene with the number tag and the region chip on it, a headline, the source and the status badge |
+| Twelve small cards | Two rows of six: a 60px flat scene with the number tag and the region chip on it, a headline, a one-line description, the source and the status badge |
 | Map | The continents drawn in code, with a numbered pin for every one of the 45 stories |
 | ALSO ON | The rest of the day in one line each, in two columns of fifteen |
 | DATE CHECK | The stories that are deliberately **not** in the picture, each with its true date |
@@ -36,31 +36,35 @@ whole page is exactly 1024 by 1024 and nothing is left empty at the foot:
 
 | Band | Height |
 | --- | --- |
-| Top bar | 16px |
-| Title and subtitle | 64px |
+| Top bar | 14px |
+| Title and subtitle | 70px |
 | Numbers | 46px |
-| Regions | 26px |
-| UTC timeline | 34px |
-| Three lead cards | 274px (a 150px illustration over a 124px text block) |
-| Small cards, row one | 115px |
-| Small cards, row two | 115px |
-| Bottom band | whatever is left, about 270px |
+| Regions | 24px |
+| UTC timeline | 32px |
+| Three lead cards | 276px (a 150px illustration over a 122px text block) |
+| Small cards, row one | 126px |
+| Small cards, row two | 126px |
+| Bottom band | whatever is left, about 246px |
 
 The bottom band is split into the map (448px wide, filling the height) and a right
 column: the ALSO ON panel above, and the DATE CHECK and LEGEND boxes side by side
 below it. Inside the map the caption sits at the top, the drawing fills the middle
 and the note sits at the bottom, so the map has no blank margin in it.
 
-The type is a serif for the date, a sans everywhere else: 50px for the date, 21px
+The type is a serif for the date, a sans everywhere else: 48px for the date, 21px
 for the lead headlines, 15px for the small-card headlines, 13px for the subtitle,
-11px for the timeline times, 10px for the timeline labels and the ALSO ON lines,
-9px and below for the sources, badges and notes.
+11px for the timeline times, 10px for the timeline labels and the small-card
+descriptions, 9.5px for the ALSO ON lines, 8px and below for the sources, badges,
+captions and notes.
 
 `tools/render.mjs` measures the page before it draws it, and writes no `entry.png`
 if any of these is not true:
 
 * the page is exactly 1024 by 1024 and nothing overflows it;
 * no text is cut off, in either direction, in any block;
+* every element of the page holds what is inside it — nothing is clipped in either
+  direction, wherever it sits;
+* no caption wraps onto a second line, which would land it on the text below;
 * no element of a card leaves its card, and every text block keeps three clear
   pixels on each side of the card's edge;
 * no illustration area is squeezed below 55px;
