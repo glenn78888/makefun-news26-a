@@ -35,7 +35,18 @@ if (image.length > MAX_BYTES) {
   throw new Error(`entry.png is ${image.length} bytes, it must be at most ${MAX_BYTES}`);
 }
 
+// The colour type sits in the IHDR chunk, in the byte after the bit depth: 3 is an
+// indexed picture, the form this entry is written in.
+const colourType = image[25];
+if (colourType !== 3) {
+  throw new Error(`entry.png is colour type ${colourType}, it should be an indexed PNG`);
+}
+const paletteEntries = image.readUInt32BE(33) / 3;
+if (paletteEntries > 256) {
+  throw new Error(`entry.png carries ${paletteEntries} palette colours, at most 256 are allowed`);
+}
+
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(target, image);
 
-process.stdout.write(`wrote ${target} (${width}x${height}, ${image.length} bytes)\n`);
+process.stdout.write(`wrote ${target} (${width}x${height}, ${image.length} bytes, ${paletteEntries} palette colours)\n`);
