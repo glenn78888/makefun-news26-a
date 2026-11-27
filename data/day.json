@@ -30,14 +30,14 @@
     { "id": "gl", "name": "GLOBAL / SPACE", "short": "GL", "color": "#3F3D56", "count": 4 }
   ],
   "timeline": [
-    { "t": "00:30", "region": "ea", "label": "Korea's rate to 3.25%" },
+    { "t": "00:30", "region": "ea", "label": "Korea rate 3.25%" },
     { "t": "05:14", "region": "sea", "label": "Bogor mine rescue" },
-    { "t": "06:00", "region": "af", "label": "Nairobi court ruling" },
-    { "t": "08:00", "region": "sea", "label": "Bangkok refinery blast" },
-    { "t": "10:30", "region": "gl", "label": "FCC: 1M satellites" },
-    { "t": "11:00", "region": "eu", "label": "Tanker sinks off Ibiza" },
-    { "t": "13:19", "region": "me", "label": "Kuwait intercepts drones" },
-    { "t": "14:02", "region": "eu", "label": "Kharkiv: three killed" }
+    { "t": "06:00", "region": "af", "label": "Nairobi court" },
+    { "t": "08:00", "region": "sea", "label": "Bangkok blast" },
+    { "t": "10:30", "region": "gl", "label": "FCC clears 1M sats" },
+    { "t": "11:00", "region": "eu", "label": "Tanker sinks" },
+    { "t": "13:19", "region": "me", "label": "Kuwait drones" },
+    { "t": "14:02", "region": "eu", "label": "Kharkiv: 3 killed" }
   ],
   "statuses": {
     "OFFICIAL": { "color": "#12694A", "note": "an official body confirmed it" },
@@ -143,6 +143,8 @@
       "evidence": "Opened the CNBC article (published 26 Nov 2026): tariffs proposed on 14 partners, China up to 20% on top of its 25% duty, Vietnam 35% (20% with a deal), India 25% (17%), Singapore 20% (10%), EU/South Korea/Switzerland/Taiwan 15%; Reuters' 26 Nov Asia roundup carries the same plan.",
       "lon": -77.04,
       "lat": 38.9,
+      "scene": "tariffs",
+      "sceneNote": "The MiniMax illustration for this card came back with the word CUSTOMS on a stamp, so the scene is drawn in code instead (tools/scenes.mjs). The picture it replaced is kept in assets/us-tariffs.jpg.",
       "image": {
         "file": "assets/us-tariffs.jpg",
         "prompt": "flat vector editorial illustration of stacked shipping containers, a cargo ship and a customs stamp shape, bold simple shapes, limited red yellow and blue palette, clean white background, no gradients, no text, no letters, no numbers, no logos, no people, not photorealistic"

@@ -19,6 +19,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { decodePNG, encodePalettePNG, quantize } from './png.mjs';
 import { buildMapSVG } from './worldmap.mjs';
+import { buildScene } from './scenes.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
@@ -28,8 +29,8 @@ const CANVAS = 1024;
 const MAX_BYTES = 1048576;
 const MAX_COLOURS = 256;
 
-const MAP_WIDTH = 374;
-const MAP_HEIGHT = 186;
+const MAP_WIDTH = 446;
+const MAP_HEIGHT = 240;
 
 const NUMBER_COLOURS = ['#1B3FA0', '#C0392B', '#0E7C6B', '#B7791F', '#7B2D8E', '#16697A'];
 
@@ -60,8 +61,9 @@ function assetUrl(file) {
   return pathToFileURL(resolve(ROOT, file)).href;
 }
 
-/** The illustration of a story, or nothing when the file is not in the repository. */
-function picture(story) {
+/** The illustration of a story: the picture in the repository, or a scene drawn in code. */
+function picture(story, width, height) {
+  if (story.scene) return buildScene(story.scene, width, height);
   if (!story.image || !existsSync(resolve(ROOT, story.image.file))) return '';
   return `<img src="${assetUrl(story.image.file)}" alt="">`;
 }
@@ -80,8 +82,16 @@ function buildNumbers(data) {
 }
 
 function buildRegions(data) {
+  // The blocks are as wide as their label needs: the width of each is estimated from
+  // the length of its text, and the browser hands out the row in those proportions.
+  const labels = data.regions.map((region) => `${region.name} ${region.count}`);
+  const weights = labels.map((label) => label.length * 6.9 + 12);
+  const total = weights.reduce((sum, value) => sum + value, 0);
   return data.regions
-    .map((region) => `<div style="background:${region.color}">${escapeHtml(region.name)} ${region.count}</div>`)
+    .map((region, index) => {
+      const label = labels[index];
+      return `<div style="flex:${weights[index].toFixed(2)} 1 0;background:${region.color}"><span>${escapeHtml(label)}</span></div>`;
+    })
     .join('');
 }
 
@@ -105,7 +115,7 @@ function statusBadge(data, status) {
 function buildLead(data, story) {
   const region = data.regions.find((r) => r.id === story.region);
   return `<div class="lead">
-  <div class="pic">${picture(story)}</div>
+  <div class="pic">${picture(story, 632, 300)}</div>
   <div class="num" style="background:${region.color}">${story.n}</div>
   <div class="body">
     <div class="kick" style="color:${region.color}">${story.n} · ${escapeHtml(story.place.toUpperCase())} · ${escapeHtml(story.beat)}</div>
@@ -119,33 +129,29 @@ function buildLead(data, story) {
 
 function buildSmall(data, story, shortCopy) {
   const region = data.regions.find((r) => r.id === story.region);
-  const line = shortCopy[String(story.n)] || story.line;
   const source = shortCopy[`src${story.n}`] || story.source;
   const beat = String(story.beat).split('·')[0].trim();
+  const chip = `${story.place.toUpperCase()} · ${beat.toUpperCase()}`;
   return `<div class="small">
-  <div class="pic">${picture(story)}</div>
-  <div class="num" style="background:${region.color}">${story.n}</div>
+  <div class="pic">${picture(story, 316, 120)}<div class="num" style="background:${region.color}">${story.n}</div><div class="chip" style="background:${region.color}">${escapeHtml(chip)}</div></div>
   <div class="body">
-    <div class="kick" style="color:${region.color}">${escapeHtml(story.place.toUpperCase())} · ${escapeHtml(beat)}</div>
     <h3 data-clip="1">${escapeHtml(story.title)}</h3>
-    <p data-clip="1">${escapeHtml(line)}</p>
     <div class="foot">${escapeHtml(source)} ${statusBadge(data, story.status)}</div>
   </div>
 </div>`;
 }
 
 function buildBriefs(data, shortCopy) {
-  const columnWidth = 269;
-  const rowHeight = 9;
+  const columnWidth = 241;
+  const rowHeight = 9.6;
   return data.briefs
     .map((story, index) => {
       const region = data.regions.find((r) => r.id === story.region);
       const column = index % 2;
       const row = Math.floor(index / 2);
       const text = shortCopy[String(story.n)] || story.text;
-      const source = shortCopy[`src${story.n}`] || story.source;
       const place = shortCopy[`place${story.n}`] || story.place.toUpperCase();
-      return `<div style="left:${(column * columnWidth).toFixed(1)}px;top:${(row * rowHeight).toFixed(1)}px;width:${(columnWidth - 10).toFixed(1)}px"><i style="background:${region.color}"></i><u>${story.n} ${escapeHtml(place)}</u> ${escapeHtml(text)} <s>${escapeHtml(source)}</s></div>`;
+      return `<div style="left:${(column * columnWidth).toFixed(1)}px;top:${(row * rowHeight).toFixed(1)}px;width:${(columnWidth - 8).toFixed(1)}px"><i style="background:${region.color}"></i><u>${story.n} ${escapeHtml(place)}</u> ${escapeHtml(text)}</div>`;
     })
     .join('');
 }
@@ -166,11 +172,13 @@ function buildLegend(data) {
 function buildMap(data) {
   const byRegion = new Map(data.regions.map((r) => [r.id, r.color]));
   const dots = [];
-  for (const story of [...data.headlines, ...data.cards]) {
-    dots.push({ lon: story.lon, lat: story.lat, color: byRegion.get(story.region), label: story.n });
-  }
+  // The small pins go down first, so the large ones of the lead and card stories
+  // always sit on top of them.
   for (const story of data.briefs) {
-    dots.push({ lon: story.lon, lat: story.lat, color: byRegion.get(story.region) });
+    dots.push({ lon: story.lon, lat: story.lat, color: byRegion.get(story.region), label: story.n, big: false });
+  }
+  for (const story of [...data.headlines, ...data.cards]) {
+    dots.push({ lon: story.lon, lat: story.lat, color: byRegion.get(story.region), label: story.n, big: true });
   }
   return buildMapSVG({ width: MAP_WIDTH, height: MAP_HEIGHT, dots });
 }
@@ -192,7 +200,7 @@ function fillTemplate(template, data, shortCopy) {
     SMALL2: data.cards.slice(6, 12).map((story) => buildSmall(data, story, shortCopy)).join('\n'),
     MAPCAP: `WHERE THE NEWS LANDED · ${data.meta.stories} STORIES`,
     MAPSVG: buildMap(data),
-    MAPNOTE: 'Numbered: the 3 lead and 12 card stories. Dots: the 30 ALSO ON briefs. Continents, grid and markers drawn in code.',
+    MAPNOTE: 'Every story is on the map: large pins for the 15 lead and card stories, small numbered pins for the 30 ALSO ON briefs. Continents, grid and pins drawn in code.',
     BRIEFS: buildBriefs(data, shortCopy),
     DATECHECK_TITLE: escapeHtml(data.datecheck.title),
     DATECHECK_ROWS: buildDateCheck(data),
