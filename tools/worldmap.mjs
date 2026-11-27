@@ -130,35 +130,56 @@ export function project(lon, lat, width, height) {
  * Build the SVG of the map: land in a flat slate colour, a grid of graticule lines
  * and one dot per story, coloured by region.
  */
-export function buildMapSVG({ width, height, dots = [], land = '#1B2740', edge = '#2C3C5E', grid = '#182338' }) {
+export function buildMapSVG({ width, height, dots = [], land = '#dde4ee', edge = '#9aa8bd', grid = '#eef1f6' }) {
   const parts = [];
+  const pad = 5;
+  const innerWidth = width - 2 * pad;
+  const innerHeight = height - 2 * pad;
+  const place = (lon, lat) => {
+    const [x, y] = project(lon, lat, innerWidth, innerHeight);
+    return [x + pad, y + pad];
+  };
   parts.push(`<svg class="worldmap" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">`);
 
   // Graticule.
   const meridians = [];
   for (let lon = -150; lon <= 150; lon += 30) {
-    const [x] = project(lon, 0, width, height);
+    const [x] = place(lon, 0);
     meridians.push(`<line x1="${x.toFixed(1)}" y1="0" x2="${x.toFixed(1)}" y2="${height}" stroke="${grid}" stroke-width="1"/>`);
   }
   const parallels = [];
   for (let lat = -60; lat <= 60; lat += 30) {
-    const [, y] = project(0, lat, width, height);
+    const [, y] = place(0, lat);
     parallels.push(`<line x1="0" y1="${y.toFixed(1)}" x2="${width}" y2="${y.toFixed(1)}" stroke="${grid}" stroke-width="1"/>`);
   }
   parts.push(meridians.join(''), parallels.join(''));
 
   for (const mass of LANDMASSES) {
-    const points = mass.points.map(([lon, lat]) => project(lon, lat, width, height).map((n) => n.toFixed(1)).join(','));
-    const isAntarctica = mass.name === 'antarctica';
-    parts.push(
-      `<polygon points="${points.join(' ')}" fill="${isAntarctica ? '#141D31' : land}" stroke="${edge}" stroke-width="1.1" stroke-linejoin="round"/>`,
-    );
+    const points = mass.points.map(([lon, lat]) => place(lon, lat).map((n) => n.toFixed(1)).join(','));
+    parts.push(`<polygon points="${points.join(' ')}" fill="${land}" stroke="${edge}" stroke-width="0.8" stroke-linejoin="round"/>`);
   }
 
+  // Dots that share a place are pushed apart so each one stays readable.
+  const placed = [];
   for (const dot of dots) {
-    const [x, y] = project(dot.lon, dot.lat, width, height);
-    const radius = dot.count ? Math.min(7, 2.4 + dot.count * 0.55) : 2.6;
-    parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${radius.toFixed(1)}" fill="${dot.color}" fill-opacity="0.9" stroke="#0B1220" stroke-width="1"/>`);
+    const [px, py] = place(dot.lon, dot.lat);
+    let x = px;
+    let y = py;
+    let step = 0;
+    while (placed.some((p) => Math.abs(p.x - x) < 7 && Math.abs(p.y - y) < 7)) {
+      step++;
+      const angle = step * 2.399963;
+      const radius = 5 + step * 1.6;
+      x = px + Math.cos(angle) * radius;
+      y = py + Math.sin(angle) * radius;
+    }
+    placed.push({ x, y });
+    if (dot.label !== undefined && dot.label !== null) {
+      parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.4" fill="${dot.color}" stroke="#ffffff" stroke-width="1.1"/>`);
+      parts.push(`<text x="${x.toFixed(1)}" y="${(y + 2.4).toFixed(1)}" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">${dot.label}</text>`);
+    } else {
+      parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${dot.color}" stroke="#ffffff" stroke-width="0.8"/>`);
+    }
   }
 
   parts.push('</svg>');

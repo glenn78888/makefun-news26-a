@@ -62,6 +62,16 @@ function bitsPerPixel(colourType, bitDepth) {
   return channelsOf(colourType) * bitDepth;
 }
 
+function paeth(a, b, c) {
+  const p = a + b - c;
+  const pa = Math.abs(p - a);
+  const pb = Math.abs(p - b);
+  const pc = Math.abs(p - c);
+  if (pa <= pb && pa <= pc) return a;
+  if (pb <= pc) return b;
+  return c;
+}
+
 function parseArgs(argv) {
   const opts = { file: null, maxBytes: null, width: null, height: null };
   for (let i = 0; i < argv.length; i++) {
@@ -153,9 +163,11 @@ export function checkPng(bytes) {
     } else if (type === 'IEND') {
       if (length !== 0) problems.push(`IEND is ${length} bytes, it must be 0`);
       ended = true;
-    } else if (!['IHDR', 'PLTE', 'IDAT', 'IEND', 'tRNS', 'gAMA', 'cHRM', 'sRGB', 'bKGD', 'pHYs', 'sBIT', 'tEXt', 'zTXt', 'iTXt', 'tIME'].includes(type)) {
-      problems.push(`chunk ${type} is not a PNG chunk this checker knows`);
+    } else if (type[0] === type[0].toUpperCase()) {
+      // A critical chunk this checker does not know: the file cannot be read safely.
+      problems.push(`critical chunk ${type} is not a PNG chunk this checker knows`);
     }
+    // Ancillary chunks (a lowercase first letter) may be skipped by a reader.
 
     offset = dataEnd + 4;
     if (type === 'IEND') break;
@@ -185,19 +197,43 @@ export function checkPng(bytes) {
         if (inflated.length !== expected) {
           problems.push(`the image data is ${inflated.length} bytes, the header describes ${expected}`);
         }
-        // Palette indices must stay inside the palette.
+        // Palette indices must stay inside the palette. The rows carry PNG filters,
+        // so they are undone first.
         if (ihdr.colourType === 3 && plte) {
           const maxIndex = plte.entries - 1;
+          const bpp = Math.max(1, bitsPerPixel(ihdr.colourType, ihdr.bitDepth) >> 3);
+          let previous = new Uint8Array(rowBytes);
+          let row = new Uint8Array(rowBytes);
           for (let y = 0; y < ihdr.height; y++) {
-            const rowStart = y * (1 + rowBytes) + 1;
+            const rowStart = y * (1 + rowBytes);
+            const filter = inflated[rowStart];
+            for (let i = 0; i < rowBytes; i++) {
+              const x = inflated[rowStart + 1 + i];
+              const a = i >= bpp ? row[i - bpp] : 0;
+              const b = previous[i];
+              const c = i >= bpp ? previous[i - bpp] : 0;
+              let value;
+              switch (filter) {
+                case 0: value = x; break;
+                case 1: value = x + a; break;
+                case 2: value = x + b; break;
+                case 3: value = x + ((a + b) >> 1); break;
+                case 4: value = x + paeth(a, b, c); break;
+                default: value = x;
+              }
+              row[i] = value & 0xff;
+            }
             for (let x = 0; x < ihdr.width; x++) {
-              const index = inflated[rowStart + x];
+              const index = row[x];
               if (index > maxIndex) {
                 problems.push(`a palette index (${index}) at row ${y}, column ${x} is outside the palette`);
                 y = ihdr.height;
                 break;
               }
             }
+            const swap = previous;
+            previous = row;
+            row = swap;
           }
         }
         // Filter bytes must name a filter PNG defines.
