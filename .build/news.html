@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The World in One Day — Thursday 26 November 2026</title>
+<style>
+  :root {
+    --ink: #0d0f14;
+    --ink-2: #3d4654;
+    --ink-3: #6b7686;
+    --rule: #d7dce4;
+    --paper: #ffffff;
+    --serif: Georgia, "Times New Roman", "Iowan Old Style", serif;
+    --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: var(--paper); }
+  body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  #poster {
+    width: 1024px; height: 1024px; padding: 12px; background: var(--paper);
+    display: flex; flex-direction: column; gap: 5px; overflow: hidden;
+  }
+
+  /* 1 — the top bar */
+  #bar {
+    height: 14px; flex: 0 0 14px; background: #101318; color: #fff;
+    font-size: 10px; font-weight: 700; letter-spacing: 1.4px; line-height: 14px;
+    padding: 0 10px; white-space: nowrap; overflow: hidden;
+  }
+
+  /* 2 — title */
+  #titleblock { height: 70px; flex: 0 0 70px; }
+  #title {
+    font-family: var(--serif); font-size: 48px; line-height: 54px; font-weight: 700;
+    letter-spacing: -0.6px; height: 54px; overflow: hidden;
+  }
+  #subtitle { font-size: 13px; line-height: 15px; color: var(--ink-2); height: 15px; overflow: hidden; }
+
+  /* 3 — the day's numbers */
+  #numbers { height: 46px; flex: 0 0 46px; display: flex; gap: 5px; }
+  #numbers div { flex: 1 1 0; padding: 5px 8px; color: #fff; overflow: hidden; }
+  #numbers b { display: block; font-size: 22px; line-height: 24px; font-weight: 800; letter-spacing: -0.5px; }
+  #numbers span { display: block; font-size: 8px; line-height: 10px; letter-spacing: 0.9px; font-weight: 700; opacity: 0.94; white-space: nowrap; overflow: hidden; }
+
+  /* 4 — the region blocks */
+  #regions { height: 24px; flex: 0 0 24px; display: flex; gap: 4px; }
+  #regions div {
+    color: #fff; font-size: 10px; font-weight: 800; line-height: 24px;
+    text-align: center; white-space: nowrap; overflow: hidden; padding: 0 5px;
+  }
+
+  /* 5 — the UTC timeline */
+  #timeline { height: 32px; flex: 0 0 32px; background: #101318; color: #fff; position: relative; overflow: hidden; }
+  #timeline .t { position: absolute; top: 4px; text-align: center; }
+  #timeline .t b { display: block; font-size: 11px; line-height: 13px; color: #FFC24B; letter-spacing: 0.4px; }
+  #timeline .t span { display: block; font-size: 10px; line-height: 12px; color: #e8edf5; white-space: nowrap; overflow: hidden; }
+  #timeline .t i { font-style: normal; margin-right: 3px; }
+
+  /* 6 — the three lead cards */
+  #leads { height: 276px; flex: 0 0 276px; display: flex; gap: 10px; }
+  .lead { flex: 1 1 0; border: 1px solid var(--rule); position: relative; overflow: hidden; }
+  .lead .pic { height: 150px; overflow: hidden; background: #f1f3f7; border-bottom: 1px solid var(--rule); position: relative; }
+  .lead .pic img { width: 100%; height: 150px; object-fit: cover; object-position: center 58%; display: block; }
+  .lead .num {
+    position: absolute; top: 0; left: 0; width: 26px; height: 26px; color: #fff;
+    font-size: 14px; font-weight: 800; line-height: 26px; text-align: center;
+  }
+  .lead .body { padding: 7px 9px 7px; }
+  .lead .kick { font-size: 8.5px; line-height: 11px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase; height: 11px; overflow: hidden; white-space: nowrap; }
+  .lead h2 { font-size: 21px; line-height: 24px; font-weight: 800; letter-spacing: -0.4px; margin-top: 3px; height: 24px; overflow: hidden; }
+  .lead p { font-size: 10.5px; line-height: 13px; color: var(--ink-2); margin-top: 3px; height: 26px; overflow: hidden; }
+  .lead .why { font-size: 9.5px; line-height: 12px; color: var(--ink); margin-top: 4px; height: 24px; overflow: hidden; }
+  .lead .why b { font-weight: 800; letter-spacing: 0.5px; }
+  .lead .foot { margin-top: 2px; height: 11px; font-size: 8px; line-height: 11px; color: var(--ink-3); overflow: hidden; white-space: nowrap; }
+  .badge { display: inline-block; padding: 0 4px; height: 11px; line-height: 11px; color: #fff; font-size: 7.5px; font-weight: 800; letter-spacing: 0.6px; vertical-align: 1px; }
+
+  /* 7 and 8 — the small cards, two rows of six */
+  .row { height: 126px; flex: 0 0 126px; display: flex; gap: 10px; }
+  .small { flex: 1 1 0; border: 1px solid var(--rule); position: relative; overflow: hidden; }
+  .small .pic { height: 60px; overflow: hidden; background: #f1f3f7; border-bottom: 1px solid var(--rule); position: relative; }
+  .small .pic img { width: 100%; height: 60px; object-fit: cover; object-position: center 50%; display: block; }
+  .small .pic svg, .lead .pic svg { width: 100%; height: 100%; display: block; }
+  .small .num {
+    position: absolute; top: 0; left: 0; width: 18px; height: 18px; color: #fff;
+    font-size: 10px; font-weight: 800; line-height: 18px; text-align: center;
+  }
+  .small .chip {
+    position: absolute; left: 0; bottom: 0; padding: 0 6px; height: 15px; line-height: 15px;
+    color: #fff; font-size: 8px; font-weight: 800; letter-spacing: 0.9px; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .small .body { padding: 3px 7px 4px; }
+  .small .body { padding: 3px 7px 3px; }
+  .small h3 { font-size: 15px; line-height: 16.5px; font-weight: 800; letter-spacing: -0.3px; height: 33px; overflow: hidden; }
+  .small p { font-size: 10px; line-height: 12px; color: var(--ink-2); margin-top: 1px; height: 12px; overflow: hidden; white-space: nowrap; }
+  .small .foot { margin-top: 2px; height: 11px; font-size: 7.5px; line-height: 11px; color: var(--ink-3); overflow: hidden; white-space: nowrap; }
+
+  /* 9 — the bottom band */
+  #bottom { flex: 1 1 auto; min-height: 240px; display: flex; gap: 6px; }
+  #mapbox { width: 448px; flex: 0 0 448px; border: 1px solid var(--rule); display: flex; flex-direction: column; overflow: hidden; }
+  #mapbox .cap { height: 13px; flex: 0 0 13px; padding: 0 7px; font-size: 8.5px; font-weight: 800; letter-spacing: 1.1px; color: var(--ink-2); line-height: 13px; }
+  #mapbox .frame { flex: 1 1 auto; position: relative; overflow: hidden; }
+  #mapbox svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  #mapbox .note { flex: 0 0 18px; padding: 1px 7px 0; font-size: 7.5px; line-height: 9px; color: var(--ink-3); overflow: hidden; }
+
+  #right { flex: 1 1 auto; display: flex; flex-direction: column; gap: 6px; }
+  #alson { flex: 1 1 auto; border: 1px solid var(--rule); position: relative; overflow: hidden; }
+  #alson .cap { position: absolute; left: 8px; top: 4px; font-size: 8.5px; font-weight: 800; letter-spacing: 1.1px; color: var(--ink-2); }
+  #briefs { position: absolute; left: 8px; top: 14px; width: 482px; height: 140px; }
+  #briefs div { position: absolute; font-size: 9.5px; line-height: 10px; white-space: nowrap; overflow: hidden; }
+  #briefs i { display: inline-block; width: 6px; height: 6px; border-radius: 3px; margin-right: 4px; vertical-align: 1px; }
+  #briefs u { text-decoration: none; font-weight: 800; }
+  #footer { height: 84px; flex: 0 0 84px; display: flex; gap: 6px; }
+  #datecheck { width: 220px; flex: 0 0 220px; border: 1px solid var(--rule); position: relative; overflow: hidden; }
+  #datecheck .cap { position: absolute; left: 8px; top: 5px; font-size: 8px; font-weight: 800; letter-spacing: 1px; color: var(--ink-2); }
+  #datecheck ul { position: absolute; left: 8px; top: 15px; right: 8px; }
+  #datecheck li { list-style: none; font-size: 8px; line-height: 11px; color: var(--ink-2); white-space: nowrap; overflow: hidden; }
+  #datecheck li b { font-weight: 800; color: var(--ink); }
+  #legend { flex: 1 1 auto; border: 1px solid var(--rule); position: relative; overflow: hidden; }
+  #legend .cap { position: absolute; left: 8px; top: 5px; font-size: 8px; font-weight: 800; letter-spacing: 1px; color: var(--ink-2); }
+  #legend .body { position: absolute; left: 8px; top: 14px; right: 8px; }
+  #legend p { font-size: 8px; line-height: 10px; color: var(--ink-2); white-space: normal; }
+  #legend p b { font-weight: 800; color: var(--ink); }
+  #legend .sw { display: inline-block; width: 6px; height: 6px; margin-right: 4px; vertical-align: 0; }
+</style>
+</head>
+<body>
+<div id="poster">
+  <div id="bar">THE WORLD IN ONE DAY · 45 STORIES · 10 REGIONS · ALL FIRST REPORTED THU 26 NOV 2026</div>
+
+  <div id="titleblock">
+    <div id="title">Thursday 26 November 2026</div>
+    <div id="subtitle">EU budget talks collapse · Gaza strikes kill nine · Congo's Ebola outbreak passes 12,000 cases</div>
+  </div>
+
+  <div id="numbers"><div style="background:#1B3FA0"><b>45</b><span>STORIES FILED ON 26 NOV</span></div><div style="background:#C0392B"><b>10</b><span>REGIONS OF THE WORLD</span></div><div style="background:#0E7C6B"><b>12,021</b><span>EBOLA CASES IN CONGO</span></div><div style="background:#B7791F"><b>€1.78tn</b><span>EU BUDGET, UNRESOLVED</span></div><div style="background:#7B2D8E"><b>3.25%</b><span>KOREA'S NEW BASE RATE</span></div><div style="background:#16697A"><b>14</b><span>NATIONS IN THE TARIFF PLAN</span></div></div>
+
+  <div id="regions"><div style="flex:67.20 1 0;background:#1B3FA0"><span>EUROPE 8</span></div><div style="flex:101.70 1 0;background:#C0392B"><span>MIDDLE EAST 5</span></div><div style="flex:67.20 1 0;background:#0E7C6B"><span>AFRICA 6</span></div><div style="flex:94.80 1 0;background:#7B2D8E"><span>SOUTH ASIA 4</span></div><div style="flex:87.90 1 0;background:#D35400"><span>EAST ASIA 3</span></div><div style="flex:122.40 1 0;background:#B7791F"><span>SOUTHEAST ASIA 3</span></div><div style="flex:115.50 1 0;background:#1F6FB2"><span>NORTH AMERICA 4</span></div><div style="flex:115.50 1 0;background:#B02A5B"><span>LATIN AMERICA 4</span></div><div style="flex:74.10 1 0;background:#16697A"><span>OCEANIA 4</span></div><div style="flex:122.40 1 0;background:#3F3D56"><span>GLOBAL / SPACE 4</span></div></div>
+
+  <div id="timeline"><div class="t" style="left:0.0px;width:125.0px"><b>00:30</b><span><i style="color:#D35400">●</i>Korea rate 3.25%</span></div><div class="t" style="left:125.0px;width:125.0px"><b>05:14</b><span><i style="color:#B7791F">●</i>Bogor mine rescue</span></div><div class="t" style="left:250.0px;width:125.0px"><b>06:00</b><span><i style="color:#0E7C6B">●</i>Nairobi court</span></div><div class="t" style="left:375.0px;width:125.0px"><b>08:00</b><span><i style="color:#B7791F">●</i>Bangkok blast</span></div><div class="t" style="left:500.0px;width:125.0px"><b>10:30</b><span><i style="color:#3F3D56">●</i>FCC clears 1M sats</span></div><div class="t" style="left:625.0px;width:125.0px"><b>11:00</b><span><i style="color:#1B3FA0">●</i>Tanker sinks</span></div><div class="t" style="left:750.0px;width:125.0px"><b>13:19</b><span><i style="color:#C0392B">●</i>Kuwait drones</span></div><div class="t" style="left:875.0px;width:125.0px"><b>14:02</b><span><i style="color:#1B3FA0">●</i>Kharkiv: 3 killed</span></div></div>
+
+  <div id="leads"><div class="lead">
+  <div class="pic"><img src="file:///Users/a1/makefun-news26-a/assets/eu-summit.jpg" alt=""></div>
+  <div class="num" style="background:#1B3FA0">1</div>
+  <div class="body">
+    <div class="kick" style="color:#1B3FA0">1 · BRUSSELS · diplomacy · economy</div>
+    <h2 data-clip="1">€45bn Loan, No Deal</h2>
+    <p data-clip="1">EU leaders talked for 14 hours over the seven-year budget and sent the Ukraine loan back to December.</p>
+    <div class="why" data-clip="1"><b>WHY IT MATTERS</b> The bloc's money plan and its financing for Ukraine stay unresolved until 17 December.</div>
+    <div class="foot">Euronews · Reuters · AP <span class="badge" style="background:#1B3FA0">CONFIRMED</span></div>
+  </div>
+</div>
+<div class="lead">
+  <div class="pic"><img src="file:///Users/a1/makefun-news26-a/assets/gaza-strikes.jpg" alt=""></div>
+  <div class="num" style="background:#C0392B">2</div>
+  <div class="body">
+    <div class="kick" style="color:#C0392B">2 · GAZA · conflict</div>
+    <h2 data-clip="1">Nine Killed in Gaza</h2>
+    <p data-clip="1">Israeli attacks killed nine people, among them a senior education official; Hamas said it was weighing a response.</p>
+    <div class="why" data-clip="1"><b>WHY IT MATTERS</b> The strikes land days after Israel's October election, with no majority yet in the Knesset.</div>
+    <div class="foot">Reuters · Al Jazeera <span class="badge" style="background:#1B3FA0">CONFIRMED</span></div>
+  </div>
+</div>
+<div class="lead">
+  <div class="pic"><img src="file:///Users/a1/makefun-news26-a/assets/ebola-congo.jpg" alt=""></div>
+  <div class="num" style="background:#0E7C6B">3</div>
+  <div class="body">
+    <div class="kick" style="color:#0E7C6B">3 · CONGO · health</div>
+    <h2 data-clip="1">12,021 Ebola Cases</h2>
+    <p data-clip="1">Eastern Congo's outbreak is now the fastest-growing ever, and close to half of those infected have died.</p>
+    <div class="why" data-clip="1"><b>WHY IT MATTERS</b> The Bundibugyo strain has no approved vaccine, and fighting near Bunia is cutting off the response.</div>
+    <div class="foot">Euronews · Al Jazeera <span class="badge" style="background:#1B3FA0">CONFIRMED</span></div>
+  </div>
+</div></div>
+
+  <div class="row"><div class="small">
+  <div class="pic"><img src="file:///Users/a1/makefun-news26-a/assets/us-storm.jpg" alt=""><div class="num" style="background:#1F6FB2">4</div><div class="chip" style="background:#1F6FB2">US EAST COAST · WEATHER</div></div>
+  <div class="body">
+    <h3 data-clip="1">1 Million in the Dark</h3>
+    <p data-clip="1">A million lose power</p>
+    <div class="foot">CNN · Reuters <span class="badge" style="background:#1B3FA0">CONFIRMED</span></div>
+  </div>
+</div>
+<div class="small">
+  <div class="pic"><svg class="scene" width="316" height="120" viewBox="0 0 316 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="96" width="316" height="24" fill="#dce9f2"/>
+    <path d="M24 96 L292 96 L276 70 L42 70 Z" fill="#16324f"/>
+    <path d="M42 70 L276 70 L268 62 L50 62 Z" fill="#e0452f"/>
+    <rect x="48" y="40" width="32" height="22" fill="#f2b134"/>
+    <rect x="82" y="40" width="32" height="22" fill="#2f6fd0"/>
+    <rect x="116" y="40" width="32" height="22" fill="#e0452f"/>
+    <rect x="150" y="40" width="32" height="22" fill="#f2b134"/>
+    <rect x="82" y="16" width="32" height="22" fill="#2fb3a3"/>
+    <rect x="116" y="16" width="32" height="22" fill="#2f6fd0"/>
+    <rect x="186" y="26" width="34" height="36" fill="#e8d9b8"/>
+    <rect x="191" y="33" width="11" height="9" fill="#16324f"/>
+    <rect x="205" y="33" width="9" height="9" fill="#2fb3a3"/>
+    <path d="M240 62 L240 10 L286 10" stroke="#f2b134" stroke-width="6" fill="none" stroke-linejoin="round"/>
+    <path d="M286 10 L286 32" stroke="#f2b134" stroke-width="5" fill="none"/>
+    <rect x="276" y="32" width="20" height="14" fill="#8d9bb0"/>
+  </svg><div class="num" style="background:#1F6FB2">5</div><div class="chip" style="background:#1F6FB2">WASHINGTON · TRADE</div></div>
+  <div class="body">
+    <h3 data-clip="1">Tariffs Hit 14 Nations</h3>
+    <p data-clip="1">Tariffs on 14 partners</p>
+    <div class="foot">CNBC · Reuters <span class="badge" style="background:#12694A">OFFICIAL</span></div>
+  </div>
+</div>
+<div class="small">
+  <div class="pic"><img src="file:///Users/a1/makefun-news26-a/assets/korea-rate.jpg" alt=""><div class="num" style="background:#D35400">6</div><div class="chip" style="background:#D35400">SEOUL · ECONOMY</div></div>
+  <div class="body">
+    <h3 data-clip="1">Korea Hikes Rate to 3.25%</h3>
+    <p data-clip="1">Seoul lifts its rate 25bp</p>
+    <div class="foot">Bank of Korea <span class="badge" style="background:#12694A">OFFICIAL</span></div>
+  </div>
+</div>
+<div class="small">
+  <div class="pic"><img src="file:///Users/a1/makefun-news26-a/assets/sri-lanka-un.jpg" alt=""><div class="num" style="background:#7B2D8E">7</div><div class="chip" style="background:#7B2D8E">COLOMBO · HUMAN RIGHTS</div></div>
+  <div class="body">
+    <h3 data-clip="1">UN Asks Sri Lanka to Apologise</h3>
+    <p data-clip="1">The UN urges an apology</p>
+    <div class="foot">OHCHR · Reuters <span class="badge" style="background:#12694A">OFFICIAL</span></div>
+  </div>
+</div>
+<div class="small">
+  <div class="pic"><img src="file:///Users/a1/makefun-news26-a/assets/spacex-satellites.jpg" alt=""><div class="num" style="background:#3F3D56">8</div><div class="chip" style="background:#3F3D56">WASHINGTON · SPACE</div></div>
+  <div class="body">
+    <h3 data-clip="1">FCC Clears 1 Million Satellites</h3>
+    <p data-clip="1">FCC clears 1M satellites</p>
+    <div class="foot">Euronews <span class="badge" style="background:#12694A">OFFICIAL</span></div>
+  </div>
+</div>
+<div class="small">
+  <div class="pic"><img src="file:///Users/a1/makefun-news26-a/assets/ukraine-drones.jpg" alt=""><div class="num" style="background:#1B3FA0">9</div><div class="chip" style="background:#1B3FA0">KHARKIV · CONFLICT</div></div>
+  <div class="body">
+    <h3 data-clip="1">113 Drones Hit Ukraine</h3>
+    <p data-clip="1">113 drones hit Ukraine</p>
+    <div class="foot">Euronews <span class="badge" style="background:#1B3FA0">CONFIRMED</span></div>
+  </div>
+</div></div>
+  <div class="row"><div class="small">
+  <div class="pic"><img src="file:///Users/a1/makefun-news26-a/assets/poundland.jpg" alt=""><div class="num" style="background:#1B3FA0">10</div><div class="chip" style="background:#1B3FA0">LONDON · BUSINESS</div></div>
+  <div class="body">
+    <h3 data-clip="1">11,000 Jobs at Poundland</h3>
+    <p data-clip="1">Into administration</p>
+    <div class="foot">Euronews <span class="badge" style="background:#6B5A16">REPORTED</span></div>
+  </div>
+</div>
+<div class="small">
+  <div class="pic"><img src="file:///Users/a1/makefun-news26-a/assets/argentina-senate.jpg" alt=""><div class="num" style="background:#B02A5B">11</div><div class="chip" style="background:#B02A5B">BUENOS AIRES · POLITICS</div></div>
+  <div class="body">
+    <h3 data-clip="1">Senate Votes 43–29</h3>
+    <p data-clip="1">Suspension vote 43–29</p>
+    <div class="foot">Reuters · AP <span class="badge" style="background:#1B3FA0">CONFIRMED</span></div>
+  </div>
+</div>
+<div class="small">
+  <div class="pic"><img src="file:///Users/a1/makefun-news26-a/assets/kuwait-drones.jpg" alt=""><div class="num" style="background:#C0392B">12</div><div class="chip" style="background:#C0392B">KUWAIT CITY · SECURITY</div></div>
+  <div class="body">
+    <h3 data-clip="1">2 Killed in Kuwait Drone Attack</h3>
+    <p data-clip="1">Two killed in Kuwait</p>
+    <div class="foot">Euronews <span class="badge" style="background:#1B3FA0">CONFIRMED</span></div>
+  </div>
+</div>
+<div class="small">
+  <div class="pic"><img src="file:///Users/a1/makefun-news26-a/assets/nigeria-raid.jpg" alt=""><div class="num" style="background:#0E7C6B">13</div><div class="chip" style="background:#0E7C6B">ABUJA · CRIME</div></div>
+  <div class="body">
+    <h3 data-clip="1">$227m Meth Lab Seized</h3>
+    <p data-clip="1">A $227m meth lab raided</p>
+    <div class="foot">AllAfrica <span class="badge" style="background:#6B5A16">REPORTED</span></div>
+  </div>
+</div>
+<div class="small">
+  <div class="pic"><img src="file:///Users/a1/makefun-news26-a/assets/bangkok-blast.jpg" alt=""><div class="num" style="background:#B7791F">14</div><div class="chip" style="background:#B7791F">BANGKOK · DISASTER</div></div>
+  <div class="body">
+    <h3 data-clip="1">9 Hurt in Bangkok Blast</h3>
+    <p data-clip="1">Nine hurt in the blast</p>
+    <div class="foot">AP · Al Jazeera <span class="badge" style="background:#1B3FA0">CONFIRMED</span></div>
+  </div>
+</div>
+<div class="small">
+  <div class="pic"><img src="file:///Users/a1/makefun-news26-a/assets/fiji-pact.jpg" alt=""><div class="num" style="background:#16697A">15</div><div class="chip" style="background:#16697A">SUVA · SECURITY</div></div>
+  <div class="body">
+    <h3 data-clip="1">Fiji Pact With Australia</h3>
+    <p data-clip="1">A$181m defence pact</p>
+    <div class="foot">KBA13 <span class="badge" style="background:#6B5A16">REPORTED</span></div>
+  </div>
+</div></div>
+
+  <div id="bottom">
+    <div id="mapbox">
+      <div class="cap">WHERE THE NEWS LANDED · 45 STORIES</div>
+      <div class="frame"><svg class="worldmap" width="446" height="213" viewBox="0 0 446 213" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" preserveAspectRatio="xMidYMid slice"><line x1="40.5" y1="0" x2="40.5" y2="213" stroke="#eaeff6" stroke-width="1"/><line x1="77.0" y1="0" x2="77.0" y2="213" stroke="#eaeff6" stroke-width="1"/><line x1="113.5" y1="0" x2="113.5" y2="213" stroke="#eaeff6" stroke-width="1"/><line x1="150.0" y1="0" x2="150.0" y2="213" stroke="#eaeff6" stroke-width="1"/><line x1="186.5" y1="0" x2="186.5" y2="213" stroke="#eaeff6" stroke-width="1"/><line x1="223.0" y1="0" x2="223.0" y2="213" stroke="#eaeff6" stroke-width="1"/><line x1="259.5" y1="0" x2="259.5" y2="213" stroke="#eaeff6" stroke-width="1"/><line x1="296.0" y1="0" x2="296.0" y2="213" stroke="#eaeff6" stroke-width="1"/><line x1="332.5" y1="0" x2="332.5" y2="213" stroke="#eaeff6" stroke-width="1"/><line x1="369.0" y1="0" x2="369.0" y2="213" stroke="#eaeff6" stroke-width="1"/><line x1="405.5" y1="0" x2="405.5" y2="213" stroke="#eaeff6" stroke-width="1"/><line x1="0" y1="183.0" x2="446" y2="183.0" stroke="#eaeff6" stroke-width="1"/><line x1="0" y1="154.1" x2="446" y2="154.1" stroke="#eaeff6" stroke-width="1"/><line x1="0" y1="125.3" x2="446" y2="125.3" stroke="#eaeff6" stroke-width="1"/><line x1="0" y1="96.4" x2="446" y2="96.4" stroke="#eaeff6" stroke-width="1"/><line x1="0" y1="67.5" x2="446" y2="67.5" stroke="#eaeff6" stroke-width="1"/><line x1="0" y1="38.6" x2="446" y2="38.6" stroke="#eaeff6" stroke-width="1"/><line x1="0" y1="9.8" x2="446" y2="9.8" stroke="#eaeff6" stroke-width="1"/><polygon points="18.6,31.4 22.3,38.6 30.8,41.5 38.1,40.1 42.9,38.6 52.7,38.6 58.8,43.0 64.8,47.3 67.3,53.1 72.1,58.9 72.1,64.6 74.6,71.9 79.4,76.2 84.3,80.5 89.2,90.6 94.0,92.1 103.8,87.7 105.0,93.5 111.1,99.3 115.9,102.2 120.8,110.8 126.9,112.3 129.3,113.7 123.2,103.6 117.2,102.2 115.9,95.0 113.5,95.0 108.6,99.3 105.0,95.0 105.0,87.7 108.6,83.4 114.7,83.4 120.8,82.0 123.2,89.2 125.7,89.2 124.5,80.5 130.5,74.7 133.0,67.5 137.8,64.6 141.5,60.3 145.1,60.3 150.0,57.4 154.9,51.6 145.1,48.8 140.3,41.5 128.1,35.8 125.7,45.9 119.6,45.9 111.1,43.0 107.4,35.8 119.6,28.5 107.4,24.2 95.3,25.7 83.1,24.2 70.9,24.2 58.8,25.7 46.6,24.2 33.2,22.8 22.3,27.1" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="111.1,102.2 115.9,102.2 122.0,112.3 128.1,113.7 125.7,107.9 118.4,103.6 111.1,102.2" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="128.1,113.7 131.8,109.4 135.4,107.9 142.7,109.4 148.8,110.8 150.0,113.7 156.1,116.6 160.9,119.5 162.2,125.3 169.5,128.2 176.8,131.0 180.4,133.9 180.4,138.3 175.6,145.5 174.3,152.7 169.5,158.5 164.6,161.4 159.7,170.0 153.7,175.8 147.6,181.6 143.9,187.3 142.7,190.2 140.3,197.5 139.1,200.3 136.6,204.7 131.8,201.8 133.0,194.6 134.2,188.8 134.2,183.0 134.2,178.7 136.6,168.6 137.8,159.9 137.8,152.7 136.6,146.9 130.5,145.5 126.9,136.8 124.5,133.9 125.7,129.6 125.7,125.3 128.1,122.4 129.3,118.0" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="168.3,5.4 198.7,9.8 196.2,24.2 176.8,35.8 168.3,38.6 159.7,32.9 152.4,21.3 156.1,9.8 168.3,5.4" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="193.8,31.4 201.1,30.0 206.0,31.4 204.8,34.3 196.2,34.3 193.8,31.4" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="67.3,51.6 72.1,53.1 73.3,56.0 69.7,54.5 67.3,51.6" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="151.2,57.4 158.5,57.4 158.5,53.1 152.4,51.6 151.2,57.4" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="119.6,93.5 126.9,93.5 133.0,96.4 125.7,96.4 119.6,93.5" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="133.0,97.8 140.3,97.8 139.1,99.3 133.0,99.3 133.0,97.8" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="212.0,63.2 212.0,71.9 215.7,73.3 223.0,69.0 226.6,64.6 220.6,63.2 212.0,63.2" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="220.6,63.2 218.1,56.0 223.0,54.5 227.9,50.2 232.7,47.3 235.2,47.3 237.6,53.1 242.5,56.0 238.8,60.3 231.5,61.7 226.6,63.2 220.6,63.2" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="216.9,53.1 220.6,50.2 219.3,45.9 216.9,41.5 215.7,44.4 216.9,53.1" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="210.8,50.2 215.7,50.2 215.7,45.9 210.8,45.9 210.8,50.2" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="232.7,45.9 235.2,43.0 237.6,44.4 234.0,45.9" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="229.1,41.5 236.4,40.1 240.0,34.3 244.9,30.0 249.8,24.2 257.1,22.8 260.7,24.2 259.5,30.0 253.4,38.6 248.6,34.3 244.9,38.6 237.6,41.5 229.1,41.5" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="247.3,44.4 252.2,41.5 257.1,38.6 259.5,40.1 252.2,43.0 247.3,44.4" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="242.5,54.5 247.3,53.1 252.2,50.2 257.1,47.3 261.9,50.2 266.8,48.8 271.7,50.2 277.8,53.1 283.8,56.0 281.4,58.9 271.7,57.4 261.9,58.9 257.1,61.7 252.2,64.6 247.3,67.5 242.5,64.6 242.5,54.5" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="237.6,61.7 238.8,58.9 241.2,64.6 244.9,67.5 242.5,70.4 238.8,67.5 237.6,61.7" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="237.6,70.4 241.2,70.4 241.2,71.9 237.6,71.9 237.6,70.4" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="232.7,66.1 234.0,66.1 234.0,69.0 232.7,69.0 232.7,66.1" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="242.5,64.6 247.3,67.5 252.2,67.5 254.6,64.6 257.1,66.1 259.5,60.3 257.1,61.7 252.2,64.6 247.3,64.6 242.5,64.6" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="247.3,67.5 252.2,67.5 254.6,67.5 251.0,73.3 248.6,71.9 247.3,67.5" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="251.0,74.7 254.6,74.7 254.6,74.7 251.0,74.7" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="254.6,64.6 261.9,64.6 266.8,64.6 272.9,64.6 276.5,67.5 266.8,73.3 261.9,73.3 257.1,71.9 254.6,70.4 254.6,64.6" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="261.9,74.7 264.4,74.7 264.4,76.2 261.9,76.2 261.9,74.7" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="202.3,95.0 203.5,103.6 206.0,107.9 212.0,106.5 216.9,109.4 223.0,112.3 227.9,116.6 234.0,119.5 234.0,125.3 237.6,132.5 238.8,138.3 237.6,145.5 240.0,157.0 241.2,164.2 244.9,172.9 247.3,175.8 253.4,174.4 257.1,171.5 261.9,167.1 263.1,162.8 265.6,157.0 271.7,148.4 271.7,139.7 270.4,133.9 274.1,128.2 277.8,123.8 285.1,110.8 276.5,109.4 275.3,107.9 269.2,102.2 265.6,96.4 264.4,90.6 261.9,83.4 259.5,80.5 253.4,79.1 247.3,79.1 242.5,96.4 236.4,96.4 226.6,97.8 218.1,103.6 213.3,107.9 207.2,103.6 202.3,95.0" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="275.3,142.6 282.6,144.0 283.8,154.1 277.8,161.4 275.3,151.3 275.3,142.6" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="259.5,60.3 265.6,53.1 277.8,45.9 289.9,38.6 296.0,31.4 308.2,21.3 320.3,18.4 338.6,12.7 356.8,15.5 375.1,19.9 393.3,21.3 411.6,24.2 423.8,27.1 435.9,30.0 442.0,31.4 439.6,35.8 429.8,38.6 421.3,41.5 415.2,50.2 411.6,53.1 397.0,47.3 387.3,56.0 381.2,63.2 378.7,70.4 371.4,69.0 366.6,70.4 371.4,80.5 369.0,87.7 360.5,93.5 354.4,95.0 352.0,110.8 344.7,116.6 342.2,110.8 338.6,102.2 332.5,93.5 330.1,95.0 326.4,97.8 320.3,106.5 316.7,113.7 311.8,103.6 308.2,95.0 304.5,90.6 298.4,89.2 293.6,92.1 291.1,87.7 286.3,84.8 281.4,82.0 276.5,73.3 266.8,73.3 265.6,64.6 261.9,60.3 259.5,60.3" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="265.6,84.8 270.4,95.0 275.3,106.5 286.3,106.5 289.9,100.7 294.8,93.5 291.1,87.7 283.8,84.8 275.3,82.0 269.2,84.8" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="320.3,112.3 322.8,115.2 321.6,116.6 319.1,113.7 320.3,112.3" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="381.2,80.5 383.6,76.2 388.5,74.7 392.1,74.7 394.6,69.0 395.8,64.6 399.4,61.7 394.6,60.3 393.3,66.1 389.7,71.9 384.8,76.2 381.2,80.5" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="395.8,58.9 397.0,53.1 397.0,47.3 394.6,48.8 394.6,56.0 395.8,58.9" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="369.0,93.5 371.4,89.2 370.2,89.2 369.0,92.1 369.0,93.5" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="354.4,97.8 358.1,96.4 356.8,99.3 354.4,99.3 354.4,97.8" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="338.6,116.6 343.4,119.5 349.5,128.2 352.0,133.9 347.1,132.5 341.0,123.8 338.6,116.6" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="350.8,133.9 356.8,135.4 361.7,136.8 359.3,136.8 352.0,135.4 350.8,133.9" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="355.6,122.4 360.5,119.5 365.3,119.5 367.8,123.8 365.3,129.6 358.1,129.6 355.6,125.3 355.6,122.4" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="367.8,123.8 375.1,123.8 375.1,128.2 370.2,132.5 369.0,126.7 367.8,123.8" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="369.0,99.3 371.4,102.2 373.9,106.5 376.3,112.3 376.3,115.2 371.4,115.2 369.0,107.9 369.0,99.3" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="382.4,126.7 388.5,128.2 394.6,129.6 401.9,133.9 405.5,139.7 397.0,138.3 390.9,136.8 386.0,131.0 382.4,126.7" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="360.5,157.0 361.7,162.8 362.9,172.9 369.0,174.4 376.3,171.5 382.4,170.0 387.3,175.8 390.9,175.8 393.3,180.1 400.6,180.1 405.5,177.2 409.2,167.1 409.2,161.4 404.3,154.1 400.6,152.7 397.0,145.5 395.8,141.1 388.5,142.6 381.2,141.1 376.3,145.5 371.4,149.8 366.6,154.1 360.5,157.0" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="399.4,184.5 403.1,184.5 401.9,187.3 399.4,185.9 399.4,184.5" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="432.3,174.4 435.9,178.7 439.6,180.1 438.4,183.0 434.7,184.5 432.3,181.6 432.3,174.4" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="432.3,183.0 434.7,185.9 431.1,190.2 426.2,191.7 428.6,187.3 432.3,183.0" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="286.3,22.8 293.6,18.4 298.4,15.5 293.6,19.9 287.5,24.2 286.3,22.8" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><polygon points="237.6,14.1 249.8,11.2 247.3,9.8 237.6,11.2 236.4,12.7 237.6,14.1" fill="#dce3ed" stroke="#93a2b8" stroke-width="0.7" stroke-linejoin="round"/><circle cx="228.3" cy="51.9" r="4.4" fill="#1B3FA0" stroke="#ffffff" stroke-width="0.9"/><text x="228.3" y="53.6" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">16</text><circle cx="229.0" cy="43.9" r="4.4" fill="#1B3FA0" stroke="#ffffff" stroke-width="0.9"/><text x="229.0" y="45.6" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">17</text><circle cx="248.6" cy="49.9" r="4.4" fill="#1B3FA0" stroke="#ffffff" stroke-width="0.9"/><text x="248.6" y="51.6" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">18</text><circle cx="238.3" cy="44.9" r="4.4" fill="#1B3FA0" stroke="#ffffff" stroke-width="0.9"/><text x="238.3" y="46.6" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">19</text><circle cx="234.0" cy="59.2" r="4.4" fill="#1B3FA0" stroke="#ffffff" stroke-width="0.9"/><text x="234.0" y="60.9" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">20</text><circle cx="74.1" cy="70.7" r="4.4" fill="#3F3D56" stroke="#ffffff" stroke-width="0.9"/><text x="74.1" y="72.4" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">21</text><circle cx="265.8" cy="79.4" r="4.4" fill="#C0392B" stroke="#ffffff" stroke-width="0.9"/><text x="265.8" y="81.1" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">22</text><circle cx="277.0" cy="77.2" r="4.4" fill="#C0392B" stroke="#ffffff" stroke-width="0.9"/><text x="277.0" y="78.9" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">23</text><circle cx="279.8" cy="89.6" r="4.4" fill="#C0392B" stroke="#ffffff" stroke-width="0.9"/><text x="279.8" y="91.3" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">24</text><circle cx="258.9" cy="122.5" r="4.4" fill="#0E7C6B" stroke="#ffffff" stroke-width="0.9"/><text x="258.9" y="124.2" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">25</text><circle cx="256.1" cy="86.4" r="4.4" fill="#0E7C6B" stroke="#ffffff" stroke-width="0.9"/><text x="256.1" y="88.1" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">26</text><circle cx="257.1" cy="162.4" r="4.4" fill="#0E7C6B" stroke="#ffffff" stroke-width="0.9"/><text x="257.1" y="164.1" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">27</text><circle cx="232.1" cy="112.2" r="4.4" fill="#0E7C6B" stroke="#ffffff" stroke-width="0.9"/><text x="232.1" y="113.9" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">28</text><circle cx="321.5" cy="115.4" r="4.4" fill="#7B2D8E" stroke="#ffffff" stroke-width="0.9"/><text x="321.5" y="117.1" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">29</text><circle cx="307.2" cy="75.4" r="4.4" fill="#7B2D8E" stroke="#ffffff" stroke-width="0.9"/><text x="307.2" y="77.1" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">30</text><circle cx="315.3" cy="119.7" r="4.4" fill="#7B2D8E" stroke="#ffffff" stroke-width="0.9"/><text x="315.3" y="121.4" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">31</text><circle cx="388.2" cy="74.7" r="4.4" fill="#D35400" stroke="#ffffff" stroke-width="0.9"/><text x="388.2" y="76.4" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">32</text><circle cx="361.9" cy="93.1" r="4.4" fill="#D35400" stroke="#ffffff" stroke-width="0.9"/><text x="361.9" y="94.8" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">33</text><circle cx="353.0" cy="134.2" r="4.4" fill="#B7791F" stroke="#ffffff" stroke-width="0.9"/><text x="353.0" y="135.9" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">34</text><circle cx="375.8" cy="137.6" r="4.4" fill="#B7791F" stroke="#ffffff" stroke-width="0.9"/><text x="375.8" y="139.3" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">35</text><circle cx="129.8" cy="68.5" r="4.4" fill="#1F6FB2" stroke="#ffffff" stroke-width="0.9"/><text x="129.8" y="70.2" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">36</text><circle cx="124.4" cy="73.6" r="4.4" fill="#1F6FB2" stroke="#ffffff" stroke-width="0.9"/><text x="124.4" y="75.3" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">37</text><circle cx="151.9" cy="175.2" r="4.4" fill="#B02A5B" stroke="#ffffff" stroke-width="0.9"/><text x="151.9" y="176.9" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">38</text><circle cx="170.4" cy="158.3" r="4.4" fill="#B02A5B" stroke="#ffffff" stroke-width="0.9"/><text x="170.4" y="160.0" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">39</text><circle cx="161.4" cy="163.7" r="4.4" fill="#B02A5B" stroke="#ffffff" stroke-width="0.9"/><text x="161.4" y="165.4" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">40</text><circle cx="435.6" cy="184.9" r="4.4" fill="#16697A" stroke="#ffffff" stroke-width="0.9"/><text x="435.6" y="186.6" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">41</text><circle cx="404.4" cy="176.2" r="4.4" fill="#16697A" stroke="#ffffff" stroke-width="0.9"/><text x="404.4" y="177.9" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">42</text><circle cx="28.6" cy="155.9" r="4.4" fill="#16697A" stroke="#ffffff" stroke-width="0.9"/><text x="28.6" y="157.6" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">43</text><circle cx="218.0" cy="55.4" r="4.4" fill="#3F3D56" stroke="#ffffff" stroke-width="0.9"/><text x="218.0" y="57.1" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">44</text><circle cx="239.0" cy="64.3" r="4.4" fill="#3F3D56" stroke="#ffffff" stroke-width="0.9"/><text x="239.0" y="66.0" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">45</text><circle cx="224.2" cy="66.9" r="6.6" fill="#1B3FA0" stroke="#ffffff" stroke-width="1.1"/><text x="224.2" y="69.4" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">1</text><circle cx="257.1" cy="64.8" r="6.6" fill="#C0392B" stroke="#ffffff" stroke-width="1.1"/><text x="257.1" y="67.3" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">2</text><circle cx="259.8" cy="112.4" r="6.6" fill="#0E7C6B" stroke="#ffffff" stroke-width="1.1"/><text x="259.8" y="114.9" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">3</text><circle cx="140.5" cy="66.5" r="6.6" fill="#1F6FB2" stroke="#ffffff" stroke-width="1.1"/><text x="140.5" y="69.0" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">4</text><circle cx="136.3" cy="78.3" r="6.6" fill="#1F6FB2" stroke="#ffffff" stroke-width="1.1"/><text x="136.3" y="80.8" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">5</text><circle cx="377.5" cy="71.1" r="6.6" fill="#D35400" stroke="#ffffff" stroke-width="1.1"/><text x="377.5" y="73.6" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">6</text><circle cx="321.1" cy="105.1" r="6.6" fill="#7B2D8E" stroke="#ffffff" stroke-width="1.1"/><text x="321.1" y="107.6" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">7</text><circle cx="116.6" cy="66.9" r="6.6" fill="#3F3D56" stroke="#ffffff" stroke-width="1.1"/><text x="116.6" y="69.4" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">8</text><circle cx="267.1" cy="53.1" r="6.6" fill="#1B3FA0" stroke="#ffffff" stroke-width="1.1"/><text x="267.1" y="55.6" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">9</text><circle cx="210.1" cy="48.7" r="6.6" fill="#1B3FA0" stroke="#ffffff" stroke-width="1.1"/><text x="210.1" y="51.2" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">10</text><circle cx="159.0" cy="184.4" r="6.6" fill="#B02A5B" stroke="#ffffff" stroke-width="1.1"/><text x="159.0" y="186.9" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">11</text><circle cx="288.9" cy="82.9" r="6.6" fill="#C0392B" stroke="#ffffff" stroke-width="1.1"/><text x="288.9" y="85.4" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">12</text><circle cx="233.0" cy="102.0" r="6.6" fill="#0E7C6B" stroke="#ffffff" stroke-width="1.1"/><text x="233.0" y="104.5" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">13</text><circle cx="345.3" cy="105.4" r="6.6" fill="#B7791F" stroke="#ffffff" stroke-width="1.1"/><text x="345.3" y="107.9" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">14</text><circle cx="440.1" cy="151.5" r="6.6" fill="#16697A" stroke="#ffffff" stroke-width="1.1"/><text x="440.1" y="154.0" fill="#ffffff" font-size="7" font-weight="bold" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif">15</text></svg></div>
+      <div class="note">Every story is on the map: large pins for the 15 lead and card stories, small numbered pins for the 30 ALSO ON briefs. Continents, grid and pins drawn in code.</div>
+    </div>
+    <div id="right">
+      <div id="alson">
+        <div class="cap">ALSO ON · THE REST OF THE DAY, IN SHORT</div>
+        <div id="briefs"><div style="left:0.0px;top:0.0px;width:233.0px"><i style="background:#1B3FA0"></i><u>16 BRUSSELS</u> Farmers protest EU cuts</div><div style="left:241.0px;top:0.0px;width:233.0px"><i style="background:#1B3FA0"></i><u>17 BRUSSELS</u> Bulgaria joins €45bn loan</div><div style="left:0.0px;top:9.2px;width:233.0px"><i style="background:#1B3FA0"></i><u>18 WARSAW</u> UniCredit clears Commerzbank</div><div style="left:241.0px;top:9.2px;width:233.0px"><i style="background:#1B3FA0"></i><u>19 COPENHAGEN</u> Data breach hits 11,000</div><div style="left:0.0px;top:18.4px;width:233.0px"><i style="background:#1B3FA0"></i><u>20 BRUSSELS</u> NATO sends AWACS to Poland</div><div style="left:241.0px;top:18.4px;width:233.0px"><i style="background:#3F3D56"></i><u>21 SAN FRANC.</u> Anthropic denies free will</div><div style="left:0.0px;top:27.6px;width:233.0px"><i style="background:#C0392B"></i><u>22 JERUSALEM</u> Judges urge charges dropped</div><div style="left:241.0px;top:27.6px;width:233.0px"><i style="background:#C0392B"></i><u>23 BAGHDAD</u> 8 French jailed for life</div><div style="left:0.0px;top:36.8px;width:233.0px"><i style="background:#C0392B"></i><u>24 RIYADH</u> Missiles, blast rock Sanaa</div><div style="left:241.0px;top:36.8px;width:233.0px"><i style="background:#0E7C6B"></i><u>25 BUNIA</u> Fighting cuts Ebola response</div><div style="left:0.0px;top:46.0px;width:233.0px"><i style="background:#0E7C6B"></i><u>26 CAIRO</u> Egypt and Sudan back rebuilding</div><div style="left:241.0px;top:46.0px;width:233.0px"><i style="background:#0E7C6B"></i><u>27 PRETORIA</u> Phala Phala report set aside</div><div style="left:0.0px;top:55.2px;width:233.0px"><i style="background:#0E7C6B"></i><u>28 ABUJA</u> Nigeria probes AI, dead voters</div><div style="left:241.0px;top:55.2px;width:233.0px"><i style="background:#7B2D8E"></i><u>29 BADULLA</u> Ditwah marked, 3m affected</div><div style="left:0.0px;top:64.4px;width:233.0px"><i style="background:#7B2D8E"></i><u>30 KABUL</u> Balloon sellers find joy</div><div style="left:241.0px;top:64.4px;width:233.0px"><i style="background:#7B2D8E"></i><u>31 COLOMBO</u> UK sent a refugee to Eswatini</div><div style="left:0.0px;top:73.6px;width:233.0px"><i style="background:#D35400"></i><u>32 KYOTO</u> ASEAN+3 digital payments group</div><div style="left:241.0px;top:73.6px;width:233.0px"><i style="background:#D35400"></i><u>33 HONG KONG</u> Fire remembered a year on</div><div style="left:0.0px;top:82.8px;width:233.0px"><i style="background:#B7791F"></i><u>34 JAKARTA</u> Indonesia-Australia ties grow</div><div style="left:241.0px;top:82.8px;width:233.0px"><i style="background:#B7791F"></i><u>35 DILI</u> Vanuatu PM visits Timor-Leste</div><div style="left:0.0px;top:92.0px;width:233.0px"><i style="background:#1F6FB2"></i><u>36 MARYLAND</u> 2 million lose water</div><div style="left:241.0px;top:92.0px;width:233.0px"><i style="background:#1F6FB2"></i><u>37 WASHINGTON</u> Trump thanks Uzbekistan</div><div style="left:0.0px;top:101.2px;width:233.0px"><i style="background:#B02A5B"></i><u>38 BUENOS AIRES</u> Senate bars bank printing</div><div style="left:241.0px;top:101.2px;width:233.0px"><i style="background:#B02A5B"></i><u>39 RIO DE JANEIRO</u> Cloud waterfall over Christ</div><div style="left:0.0px;top:110.4px;width:233.0px"><i style="background:#B02A5B"></i><u>40 SÃO PAULO</u> Goldman sees Brazil at 0.6%</div><div style="left:241.0px;top:110.4px;width:233.0px"><i style="background:#16697A"></i><u>41 WELLINGTON</u> NZ vote: 67 seats left</div><div style="left:0.0px;top:119.6px;width:233.0px"><i style="background:#16697A"></i><u>42 CANBERRA</u> Australia misses 2030 target</div><div style="left:241.0px;top:119.6px;width:233.0px"><i style="background:#16697A"></i><u>43 AVARUA</u> Cyclone payout $460,000</div><div style="left:0.0px;top:128.8px;width:233.0px"><i style="background:#3F3D56"></i><u>44 LONDON</u> DAX +1.8%, Brent $90.79</div><div style="left:241.0px;top:128.8px;width:233.0px"><i style="background:#3F3D56"></i><u>45 ZURICH</u> Cyberattack hit &lt;0.1% of FIFA</div></div>
+      </div>
+      <div id="footer">
+        <div id="datecheck">
+          <div class="cap">DATE CHECK — WHAT IS LEFT OUT</div>
+          <ul><li><b>25 NOV</b> · Cairo tanker crash, 31 dead</li><li><b>25 NOV</b> · Kim's tour of the nuclear plants</li><li><b>25 NOV</b> · Brazil's 'unacceptable' tariff reply</li><li><b>25 NOV</b> · Zambia's generic HIV drug landed</li><li><b>18–20 NOV</b> · Waikato school-camp gastro outbreak</li><li><b>27 NOV</b> · Thailand purge, Taiwan votes</li></ul>
+        </div>
+        <div id="legend">
+          <div class="cap">LEGEND</div>
+          <div class="body" data-inset="1"><p><span class="sw" style="background:#12694A"></span><b>OFFICIAL</b> an official body confirmed it</p><p><span class="sw" style="background:#1B3FA0"></span><b>CONFIRMED</b> two or more outlets</p><p><span class="sw" style="background:#6B5A16"></span><b>REPORTED</b> one outlet, not contradicted</p><p><span class="sw" style="background:#8A3B12"></span><b>CLAIM</b> one side's statement</p><p>Scenes: 14 MiniMax image-01, 1 in code; map in code.</p><p>Sources: Reuters, AP, Al Jazeera, Euronews, OHCHR</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  function run() {
+    const poster = document.getElementById('poster');
+    const problems = [];
+    const notes = [];
+    const pr = poster.getBoundingClientRect();
+    if (Math.abs(pr.width - 1024) > 0.5 || Math.abs(pr.height - 1024) > 0.5) {
+      problems.push('the poster is ' + pr.width + 'x' + pr.height + ', it must be 1024x1024');
+    }
+    if (document.documentElement.scrollHeight > 1024 || document.documentElement.scrollWidth > 1024) {
+      problems.push('the page overflows: ' + document.documentElement.scrollWidth + 'x' + document.documentElement.scrollHeight);
+    }
+
+    // Every text box must hold its text: no line cut off, in either direction.
+    Array.from(document.querySelectorAll('[data-clip]')).forEach((el) => {
+      if (el.scrollWidth > el.clientWidth + 1) {
+        problems.push('text is cut off across in ' + (el.id || el.className) + ': ' + el.scrollWidth + ' > ' + el.clientWidth);
+      }
+      if (el.scrollHeight > el.clientHeight + 1) {
+        problems.push('text is cut off down in ' + (el.id || el.className) + ': ' + el.scrollHeight + ' > ' + el.clientHeight);
+      }
+    });
+
+    // And every element of the page must hold what is inside it: nothing may be
+    // clipped, in either direction, wherever it sits.
+    Array.from(document.querySelectorAll('#poster *')).forEach((el) => {
+      if (el.clientWidth === 0 || el.clientHeight === 0) return;
+      const name = el.id || el.className || el.tagName;
+      if (el.scrollWidth > el.clientWidth + 1) {
+        problems.push('an element clips its content across: ' + name + ' (' + el.scrollWidth + ' > ' + el.clientWidth + ')');
+      }
+      if (el.scrollHeight > el.clientHeight + 1) {
+        problems.push('an element clips its content down: ' + name + ' (' + el.scrollHeight + ' > ' + el.clientHeight + ')');
+      }
+    });
+
+    // Every element of a card must stay inside the card; the text blocks must keep
+    // three clear pixels on each side of them.
+    const cards = Array.from(document.querySelectorAll('.lead, .small, #mapbox, #alson, #datecheck, #legend'));
+    cards.forEach((card) => {
+      const box = card.getBoundingClientRect();
+      Array.from(card.children).forEach((child) => {
+        const r = child.getBoundingClientRect();
+        const name = child.id || child.className || child.tagName;
+        if (r.left < box.left - 0.5 || r.right > box.right + 0.5 || r.top < box.top - 0.5 || r.bottom > box.bottom + 0.5) {
+          problems.push('an element of ' + (card.id || card.className) + ' leaves the card: ' + name);
+        } else if (child.hasAttribute('data-inset') && (r.left - box.left < 3 || box.right - r.right < 3)) {
+          problems.push('an element of ' + (card.id || card.className) + ' is within 3px of the card edge: ' + name);
+        }
+      });
+    });
+
+    // A caption must stay on one line, or it lands on the text under it.
+    Array.from(document.querySelectorAll('.cap')).forEach((cap) => {
+      const h = cap.getBoundingClientRect().height;
+      if (h > 14) problems.push('a caption wraps onto a second line: ' + cap.textContent.slice(0, 30));
+    });
+
+    // An illustration must keep its room.
+    Array.from(document.querySelectorAll('.pic')).forEach((pic) => {
+      const h = pic.getBoundingClientRect().height;
+      if (h < 55) problems.push('an illustration area is only ' + h.toFixed(0) + 'px tall, it must be at least 55px');
+    });
+
+    // The region blocks must hold their label with room on both sides.
+    Array.from(document.querySelectorAll('#regions div')).forEach((block) => {
+      const label = block.firstElementChild;
+      if (!label) return;
+      const b = block.getBoundingClientRect();
+      const l = label.getBoundingClientRect();
+      if (l.left - b.left < 4 || b.right - l.right < 4) {
+        problems.push('the region label "' + label.textContent + '" touches the edge of its block');
+      }
+      if (label.scrollWidth > label.clientWidth + 1) {
+        problems.push('the region label "' + label.textContent + '" does not fit its block');
+      }
+    });
+
+    // The timeline markers must not run into one another.
+    const marks = Array.from(document.querySelectorAll('#timeline .t'));
+    for (let i = 0; i < marks.length; i++) {
+      for (let j = i + 1; j < marks.length; j++) {
+        const a = marks[i].getBoundingClientRect();
+        const b = marks[j].getBoundingClientRect();
+        if (a.right > b.left + 0.5) problems.push('two timeline labels overlap');
+      }
+    }
+
+    // Cards must not overlap each other.
+    const tiles = Array.from(document.querySelectorAll('.lead, .small'));
+    for (let i = 0; i < tiles.length; i++) {
+      for (let j = i + 1; j < tiles.length; j++) {
+        const a = tiles[i].getBoundingClientRect();
+        const b = tiles[j].getBoundingClientRect();
+        const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (ox > 1 && oy > 1) problems.push('two cards overlap');
+      }
+    }
+
+    // Every brief line must sit inside its own column of the ALSO ON panel.
+    const also = document.getElementById('alson').getBoundingClientRect();
+    Array.from(document.querySelectorAll('#briefs div')).forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.right > also.right - 4 || r.bottom > also.bottom - 2) {
+        problems.push('a brief leaves the ALSO ON panel: ' + el.textContent.slice(0, 24) +
+          ' right ' + Math.round(r.right - also.right) + ' bottom ' + Math.round(r.bottom - also.bottom));
+      }
+      if (el.scrollWidth > el.clientWidth + 1) {
+        problems.push('a brief is cut off: ' + el.textContent.slice(0, 28));
+      }
+    });
+
+    // Every image must have loaded.
+    Array.from(document.images).forEach((img) => {
+      if (!img.complete || img.naturalWidth === 0) problems.push('an illustration did not load: ' + img.getAttribute('src'));
+    });
+
+    notes.push('leads: ' + document.querySelectorAll('.lead').length);
+    notes.push('small cards: ' + document.querySelectorAll('.small').length);
+    notes.push('briefs: ' + document.querySelectorAll('#briefs div').length);
+    notes.push('images: ' + document.images.length);
+    notes.push('bottom band: ' + Math.round(document.getElementById('bottom').getBoundingClientRect().height) + 'px');
+    notes.push('map: ' + Math.round(document.querySelector('#mapbox .frame').getBoundingClientRect().height) + 'px');
+    notes.push('fonts: ' + (document.fonts ? document.fonts.status : 'unknown'));
+
+    const out = document.createElement('pre');
+    out.id = '__measure';
+    out.textContent = JSON.stringify({ problems: problems, notes: notes });
+    document.body.appendChild(out);
+  }
+  if (document.readyState === 'complete') run();
+  else window.addEventListener('load', run);
+})();
+</script>
+</body>
+</html>
